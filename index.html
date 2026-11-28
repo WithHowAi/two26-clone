@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two26 Studio — Branding &amp; Design (Clone)</title>
+<meta name="description" content="Clean-room clone of two26.studio — a boutique branding and design studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><div class="mono">tw</div></div>
+
+<header class="site">
+  <nav class="nav-left">
+    <a class="pill white" href="work.html">Work</a>
+    <a class="pill white" href="about.html">About us</a>
+  </nav>
+  <a class="wordmark" href="index.html">TWO<span>26</span></a>
+  <div class="nav-right">
+    <span class="hours">Monday–Friday<br>10:00 – 17:00</span>
+    <button class="pill black" data-talk>Let's Talk <span class="arrow-circle">↗</span></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="webgl-rings" aria-hidden="true"></canvas>
+  <span class="sticker s1">Branding &amp; design</span>
+  <span class="sticker s2">Independent studio</span>
+  <span class="sticker s3">No funny business</span>
+  <h1 class="display">Looking<br>Suspiciously Good</h1>
+
+  <div class="hero-art" role="img" aria-label="Illustration of two people walking while holding TWO and 26 placards, with two cats">
+    <svg viewBox="0 0 900 330" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="60" cy="150" r="120" stroke="#FF5400" stroke-width="3"/>
+      <circle cx="850" cy="130" r="140" stroke="#FF5400" stroke-width="3"/>
+      <!-- figure 1 -->
+      <circle cx="330" cy="70" r="24" fill="#FFF6EC"/>
+      <path d="M330 94 L322 170 L290 240 M322 170 L360 235 M330 110 L270 90 M330 110 L385 95"/>
+      <rect x="205" y="38" width="120" height="66" rx="10" fill="#FF5400" stroke="none"/>
+      <text x="265" y="84" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="#FFF6EC" stroke="none">TWO</text>
+      <!-- figure 2 -->
+      <circle cx="560" cy="66" r="24" fill="#FFF6EC"/>
+      <path d="M560 90 L568 168 L540 242 M568 168 L605 232 M560 106 L505 88 M560 106 L618 92"/>
+      <rect x="560" y="30" width="110" height="66" rx="10" fill="#111" stroke="none"/>
+      <text x="615" y="76" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="#FFF6EC" stroke="none">26</text>
+      <!-- cat 1 (black & white) -->
+      <g transform="translate(415,255)"><ellipse cx="0" cy="18" rx="30" ry="16" fill="#111" stroke="none"/><circle cx="-24" cy="2" r="13" fill="#111" stroke="none"/><circle cx="-24" cy="2" r="6" fill="#FFF6EC" stroke="none"/><path d="M-34 -8 L-32 -20 L-26 -10 M-16 -10 L-12 -21 L-10 -9" fill="#111" stroke="none"/><path d="M28 14 Q48 6 44 -8" /></g>
+      <!-- cat 2 (orange) -->
+      <g transform="translate(480,262)"><ellipse cx="0" cy="14" rx="26" ry="14" fill="#FF5400" stroke="none"/><circle cx="-20" cy="0" r="11" fill="#FF5400" stroke="none"/><path d="M-28 -7 L-27 -17 L-21 -8 M-13 -8 L-10 -18 L-7 -7" fill="#FF5400" stroke="none"/><path d="M24 10 Q40 2 37 -10"/></g>
+      <path d="M120 300 H790" stroke="#FF5400" stroke-width="3" stroke-dasharray="2 14"/>
+    </svg>
+  </div>
+
+  <div class="marquee-band" aria-hidden="true">
+    <svg viewBox="0 0 1440 190" preserveAspectRatio="none">
+      <path id="hero-curve" d="M-20,170 Q720,-60 1460,170 L1460,200 L-20,200 Z" fill="#FF5400" stroke="none"/>
+      <path id="hero-curve-line" d="M-20,168 Q720,-62 1460,168" fill="none" stroke="none"/>
+      <text class="marquee-text"><textPath id="marquee-path-text" href="#hero-curve-line" startOffset="0%">LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED •&#160;</textPath></text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ ABOUT TEASER ============ -->
+<section class="about-teaser">
+  <div class="wrap" style="text-align:center">
+    <span class="label">A bit about us</span>
+    <p class="scrub-para">We are a deliberately small studio that stays close to every project, so nothing gets lost in handovers. We build brands from scratch, sharpen the ones that already exist, and sweat the details other people scroll past.</p>
+    <div class="about-stickers">
+      <span class="sticker orange" style="transform:rotate(-4deg)">Professional overthinkers</span>
+      <span class="sticker orange" style="transform:rotate(3deg)">Nerding out on design</span>
+      <span class="sticker orange" style="transform:rotate(-2deg)">Allergic to generic</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORIZONTAL STRIP ============ -->
+<div class="strip-sec" aria-hidden="true">
+  <div class="strip" id="strip">
+    <div class="strip-card art-0">H</div><div class="strip-card art-1">B</div><div class="strip-card art-2">T</div>
+    <div class="strip-card art-3">M</div><div class="strip-card art-4">V</div><div class="strip-card art-5">Y</div>
+    <div class="strip-card art-6">M</div>
+  </div>
+</div>
+
+<!-- ============ FEATURED PROJECTS ============ -->
+<section class="projects-sec">
+  <div class="wrap">
+    <span class="label">Featured projects</span>
+    <h2 class="display reveal">Selected<br>Works</h2>
+    <div class="grid" id="featured-grid"></div>
+    <div class="under-grid reveal">
+      <p>That's just the highlights — there's a whole page of this stuff.</p>
+      <div class="mini-stickers">
+        <span class="sticker orange" style="transform:rotate(-5deg)">More where that came from</span>
+        <span class="sticker orange" style="transform:rotate(3deg)">Yes, all of it</span>
+        <span class="sticker orange" style="transform:rotate(-2deg)">Go on, click</span>
+      </div>
+      <a class="pill black" href="work.html" style="font-size:1rem;padding:.8rem 1.6rem">See all projects <span class="arrow-circle">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services-sec">
+  <div class="services-path-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1440 2600" preserveAspectRatio="none">
+      <path id="svc-path-bg" d="M720,0 C1100,220 300,420 340,640 C370,810 1080,830 1100,1010 C1118,1170 330,1200 330,1400 C330,1600 1100,1620 1100,1840 C1100,2060 360,2080 380,2300 C390,2420 700,2500 720,2600"/>
+      <path id="svc-path" d="M720,0 C1100,220 300,420 340,640 C370,810 1080,830 1100,1010 C1118,1170 330,1200 330,1400 C330,1600 1100,1620 1100,1840 C1100,2060 360,2080 380,2300 C390,2420 700,2500 720,2600"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <span class="label">Our services</span>
+    <h2 class="display reveal">This is<br>our thing</h2>
+    <div id="services-list"></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testi-sec">
+  <div class="wrap">
+    <span class="label">Testimonials</span>
+    <h2 class="display reveal">Apparently,<br>they like us</h2>
+    <div class="deck-panel reveal">
+      <div class="deck-disc">→</div>
+      <div class="deck" id="deck"></div>
+      <div class="deck-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p style="color:#FFF6EC;font-weight:600;margin-top:1.2rem;font-size:.85rem">Click the front card for the next one</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq-sec">
+  <div class="wrap faq-grid">
+    <div class="faq-left">
+      <span class="label">Frequently asked questions</span>
+      <h2 class="display">Things you<br>might ask</h2>
+      <svg viewBox="0 0 320 190" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" aria-label="A cat asleep on its back">
+        <ellipse cx="150" cy="130" rx="95" ry="42"/>
+        <circle cx="72" cy="112" r="30"/>
+        <path d="M52 90 L48 66 L64 82 M84 84 L94 62 L100 86"/>
+        <path d="M60 112 h.1 M84 112 h.1" stroke-width="9"/>
+        <path d="M215 150 q30 14 44 -6 M70 160 q-24 10 -34 -4"/>
+        <path d="M110 165 l10 -14 M160 168 l10 -14 M205 162 l10 -13"/>
+        <text x="235" y="60" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="#FF5400" stroke="none">Z Z Z</text>
+        <path d="M255 95 l26 34 M281 95 l-26 34" stroke="#FF5400" stroke-width="7"/>
+      </svg>
+    </div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <svg class="squiggle" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20,300 C300,100 500,500 760,300 C1020,100 1200,500 1480,300" fill="none" stroke="#FFF6EC" stroke-width="14"/></svg>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="big">Okay, that's<br>enough website</h2>
+        <button class="pill black" data-talk>Let's Talk <span class="arrow-circle">↗</span></button>
+        <p class="email-label">Email us</p>
+        <a class="email" href="mailto:bogdan@two26.studio">bogdan@two26.studio</a>
+      </div>
+      <nav>
+        <h5>Main Menu</h5>
+        <a href="work.html">Work ↗</a>
+        <a href="about.html">About us ↗</a>
+        <h5 style="margin-top:1.4rem">Socials</h5>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.behance.net" target="_blank" rel="noopener">Behance ↗</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </nav>
+    </div>
+    <div class="bottom-row">
+      <span>© Copyright 2026 - Two26 Studio</span>
+      <span>Handmade by humans. Well, digitally</span>
+      <span>Bucharest, Romania</span>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">TWO26</div>
+</footer>
+
+<!-- ============ LET'S TALK OVERLAY ============ -->
+<div id="talk" role="dialog" aria-modal="true" aria-label="Let's talk">
+  <div class="top">
+    <span class="wordmark" style="color:#FFF6EC;text-align:left;flex:none">TWO<span>26</span></span>
+    <button class="pill white" data-close-talk>× Close</button>
+  </div>
+  <div class="cols">
+    <div>
+      <h2 class="display">Want to start a new project?</h2>
+      <p class="hello">…or just say hello!</p>
+    </div>
+    <div>
+      <div class="mail-block"><small>Inquiries &amp; Commissions</small><a href="mailto:bogdan@two26.studio">bogdan@two26.studio</a></div>
+      <div class="mail-block"><small>Job Applications</small><a href="mailto:diana@two26.studio">diana@two26.studio</a></div>
+      <div class="socials">
+        <a class="pill outline" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="pill outline" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+    <svg class="hand" viewBox="0 0 200 170" aria-hidden="true">
+      <rect x="45" y="6" width="112" height="66" rx="10" fill="#FFF6EC"/>
+      <text x="101" y="36" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#FF5400">LET'S TALK</text>
+      <circle cx="88" cy="54" r="3.4" fill="#111"/><circle cx="114" cy="54" r="3.4" fill="#111"/>
+      <path d="M84 60 Q101 72 118 60" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 72 L92 118 M108 72 L112 118 M92 118 Q80 150 96 162 L116 162 Q132 148 120 120" fill="#F6CDBF" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script>
+/* Render data-driven home sections */
+(function(){
+  var D = window.TWO26;
+  var icons = {
+    compass:'<circle cx="24" cy="24" r="17"/><path d="M31 17 L26 26 L17 31 L22 22 Z"/>',
+    badge:'<circle cx="24" cy="20" r="12"/><path d="M17 30 L14 44 L24 38 L34 44 L31 30"/>',
+    window:'<rect x="7" y="10" width="34" height="28" rx="4"/><path d="M7 19 H41 M12 14.5 h.1 M18 14.5 h.1" stroke-width="4"/>',
+    pencil:'<path d="M10 38 L14 26 L34 6 L40 12 L20 32 Z"/><path d="M8 44 L14 42"/>',
+    play:'<circle cx="24" cy="24" r="18"/><path d="M20 16 L34 24 L20 32 Z"/>',
+    box:'<path d="M8 16 L24 7 L40 16 V33 L24 42 L8 33 Z"/><path d="M8 16 L24 25 L40 16 M24 25 V42"/>',
+    eye:'<path d="M5 24 Q24 6 43 24 Q24 42 5 24 Z"/><circle cx="24" cy="24" r="6"/>'
+  };
+  document.getElementById('featured-grid').innerHTML = D.projects.slice(0,6).map(function(p,i){
+    return '<article class="card reveal"><a href="project.html?p='+p.slug+'"><div class="card-art art-'+i+'">'+p.initial+'<span class="blob"></span></div></a>'
+      +'<div class="card-cap"><span class="badge">'+p.initial+'</span><span><span class="name">'+p.name+'</span><br><span class="cat">'+p.category+'</span></span>'
+      +'<a class="arrow-circle" href="project.html?p='+p.slug+'" aria-label="View '+p.name+'">↗</a></div></article>';
+  }).join('');
+  document.getElementById('services-list').innerHTML = D.services.map(function(s){
+    return '<div class="service reveal"><div class="inner"><h3 class="display">'+s.title
+      +' <svg class="spot" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">'+icons[s.icon]+'</svg></h3>'
+      +'<span class="desc-pill">'+s.desc+'</span></div></div>';
+  }).join('');
+  document.getElementById('deck').innerHTML = D.testimonials.map(function(t){
+    return '<article class="tcard"><h4>'+t.headline+'</h4><p>'+t.quote+'</p><div class="who"><span class="avatar">'+t.name.charAt(0)+'</span><span><b>'+t.name+'</b><span>'+t.role+'</span></span></div></article>';
+  }).join('');
+  document.getElementById('faq-list').innerHTML = D.faqs.map(function(f,i){
+    return '<div class="faq-item'+(i===0?' open':'')+'"><button class="faq-q" aria-expanded="'+(i===0)+'">'+f.q+'<span>'+( '▾' )+'</span></button><div class="faq-a">'+f.a+'<span class="n26">26</span></div></div>';
+  }).join('');
+})();
+</script>
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/webgl.js"></script>
+</body>
+</html>

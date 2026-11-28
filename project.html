@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project — Two26 Studio (Clone)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="mono">tw</div></div>
+<header class="site">
+  <nav class="nav-left">
+    <a class="pill white" href="work.html">Work</a>
+    <a class="pill white" href="about.html">About us</a>
+  </nav>
+  <a class="wordmark" href="index.html">TWO<span>26</span></a>
+  <div class="nav-right">
+    <span class="hours">Monday–Friday<br>10:00 – 17:00</span>
+    <button class="pill black" data-talk>Let's Talk <span class="arrow-circle">↗</span></button>
+  </div>
+</header>
+<main>
+<section class="proj-hero">
+  <span class="label" id="p-cat"></span>
+  <h1 class="display" id="p-name"></h1>
+  <p class="meta" id="p-meta"></p>
+</section>
+<section style="padding-top:1rem"><div class="wrap" style="max-width:52rem;text-align:center">
+  <p id="p-blurb" style="font-size:1.15rem"></p>
+</div>
+<div class="gallery" id="p-gallery"></div>
+<a class="next-proj" id="p-next" href="#"></a>
+</section>
+</main>
+<footer class="site">
+  <svg class="squiggle" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20,300 C300,100 500,500 760,300 C1020,100 1200,500 1480,300" fill="none" stroke="#FFF6EC" stroke-width="14"/></svg>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="big">Okay, that's<br>enough website</h2>
+        <button class="pill black" data-talk>Let's Talk <span class="arrow-circle">↗</span></button>
+        <p class="email-label">Email us</p>
+        <a class="email" href="mailto:bogdan@two26.studio">bogdan@two26.studio</a>
+      </div>
+      <nav>
+        <h5>Main Menu</h5>
+        <a href="work.html">Work ↗</a>
+        <a href="about.html">About us ↗</a>
+        <h5 style="margin-top:1.4rem">Socials</h5>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.behance.net" target="_blank" rel="noopener">Behance ↗</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </nav>
+    </div>
+    <div class="bottom-row">
+      <span>© Copyright 2026 - Two26 Studio</span>
+      <span>Handmade by humans. Well, digitally</span>
+      <span>Bucharest, Romania</span>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">TWO26</div>
+</footer>
+<div id="talk" role="dialog" aria-modal="true" aria-label="Let's talk">
+  <div class="top">
+    <span class="wordmark" style="color:#FFF6EC;text-align:left;flex:none">TWO<span>26</span></span>
+    <button class="pill white" data-close-talk>× Close</button>
+  </div>
+  <div class="cols">
+    <div>
+      <h2 class="display">Want to start a new project?</h2>
+      <p class="hello">…or just say hello!</p>
+    </div>
+    <div>
+      <div class="mail-block"><small>Inquiries &amp; Commissions</small><a href="mailto:bogdan@two26.studio">bogdan@two26.studio</a></div>
+      <div class="mail-block"><small>Job Applications</small><a href="mailto:diana@two26.studio">diana@two26.studio</a></div>
+      <div class="socials">
+        <a class="pill outline" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="pill outline" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+    <svg class="hand" viewBox="0 0 200 170" aria-hidden="true">
+      <rect x="45" y="6" width="112" height="66" rx="10" fill="#FFF6EC"/>
+      <text x="101" y="36" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#FF5400">LET'S TALK</text>
+      <circle cx="88" cy="54" r="3.4" fill="#111"/><circle cx="114" cy="54" r="3.4" fill="#111"/>
+      <path d="M84 60 Q101 72 118 60" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 72 L92 118 M108 72 L112 118 M92 118 Q80 150 96 162 L116 162 Q132 148 120 120" fill="#F6CDBF" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script>
+(function(){
+  var D = window.TWO26;
+  var slug = new URLSearchParams(location.search).get('p') || 'heygluco';
+  var idx = D.projects.findIndex(function(p){ return p.slug === slug; });
+  if (idx < 0) idx = 0;
+  var p = D.projects[idx];
+  var next = D.projects[(idx + 1) % D.projects.length];
+  document.title = p.name + ' — Two26 Studio (Clone)';
+  document.getElementById('p-cat').textContent = p.category;
+  document.getElementById('p-name').textContent = p.name;
+  document.getElementById('p-meta').textContent = p.year + ' · ' + p.discipline;
+  document.getElementById('p-blurb').textContent = p.blurb;
+  document.getElementById('p-gallery').innerHTML = [0,1,2,3].map(function(n){
+    return '<div class="shot art-'+((idx + n) % 8)+'">'+p.initial+'</div>';
+  }).join('');
+  var nx = document.getElementById('p-next');
+  nx.textContent = 'Next project: ' + next.name + ' ↗';
+  nx.href = 'project.html?p=' + next.slug;
+})();
+</script>
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+</body>
+</html>
