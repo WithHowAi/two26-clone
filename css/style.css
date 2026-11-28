@@ -60,8 +60,8 @@ header.site.scrolled{background:rgba(253,248,245,.92)}
 /* ---------- About teaser ---------- */
 .about-teaser{background:#F8EEE8}
 .about-teaser .label{color:var(--black)}
-.scrub-wrap{position:relative;max-width:min(85.8rem,94vw);margin:1.5rem auto;text-align:center}
-.scrub-para{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:78%;font-size:clamp(2.2rem,5.45vw,6.6rem);line-height:1.08;letter-spacing:-.01em;text-transform:none;margin:0 auto;text-align:center}
+.scrub-wrap{position:relative;max-width:min(79rem,94vw);margin:1.5rem auto;text-align:center}
+.scrub-para{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:86%;font-size:clamp(2.2rem,5.45vw,6.6rem);line-height:1.08;letter-spacing:-.01em;text-transform:none;margin:0 auto;text-align:center}
 .scrub-para .w{display:inline-block;white-space:nowrap;color:#FFA97F}
 .scrub-para .ch{display:inline-block;color:#FFA97F;will-change:transform,color}
 .scrub-sticker{position:absolute;z-index:4;background:var(--orange);color:#fff;padding:.45rem 1rem;border-radius:999px;font-weight:600;font-size:.85rem;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0}
