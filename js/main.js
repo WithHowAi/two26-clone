@@ -1,4 +1,4 @@
-/* Two26 Clone — main.js: loader, header, overlay, FAQ, deck, marquee, card blob */
+/* Two26 Clone — main.js: loader, header, overlay, FAQ, deck, marquee */
 (function () {
   "use strict";
   var hasGsap = typeof gsap !== "undefined";
@@ -23,9 +23,18 @@
   function splitLetters(el) {
     if (!el || el.dataset.split) return;
     el.dataset.split = "1";
-    el.innerHTML = el.textContent.split("").map(function (c) {
-      return c === " " ? " " : '<span class="lt">' + c + "</span>";
-    }).join("");
+    var nodes = Array.prototype.slice.call(el.childNodes);
+    var html = "";
+    nodes.forEach(function (node) {
+      if (node.nodeType === 3) {
+        html += node.textContent.split("").map(function (c) {
+          return c === " " ? " " : '<span class="lt">' + c + "</span>";
+        }).join("");
+      } else if (node.nodeName === "BR") {
+        html += "<br>";
+      }
+    });
+    el.innerHTML = html;
   }
   function openTalk(e) {
     if (e) e.preventDefault();
@@ -55,8 +64,15 @@
     if (!btn) return;
     btn.addEventListener("click", function () {
       var wasOpen = item.classList.contains("open");
-      document.querySelectorAll(".faq-item.open").forEach(function (i) { i.classList.remove("open"); });
-      if (!wasOpen) item.classList.add("open");
+      document.querySelectorAll(".faq-item").forEach(function (i) {
+        i.classList.remove("open");
+        var b = i.querySelector(".faq-q");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
     });
   });
 
@@ -92,32 +108,13 @@
     var off = 0;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) {
+      /* Text is 4 identical repeats; cycling 0-25% (one repeat) is seamless. */
       (function tick() {
-        off = (off + 0.6) % 100;
+        off = (off + 0.12) % 25;
         mp.setAttribute("startOffset", off + "%");
         requestAnimationFrame(tick);
       })();
     }
   }
 
-  /* Project card hover blob — grows from hover point (CSS fallback of WebGL blob) */
-  document.querySelectorAll(".card-art").forEach(function (art) {
-    var blob = art.querySelector(".blob");
-    if (!blob) return;
-    art.addEventListener("pointerenter", function (e) {
-      var r = art.getBoundingClientRect();
-      blob.style.left = (e.clientX - r.left) + "px";
-      blob.style.top = (e.clientY - r.top) + "px";
-      blob.style.transition = "transform .7s cubic-bezier(.22,1,.36,1)";
-      blob.style.transform = "translate(-50%,-50%) scale(90)";
-    });
-    art.addEventListener("pointermove", function (e) {
-      var r = art.getBoundingClientRect();
-      blob.style.left = (e.clientX - r.left) + "px";
-      blob.style.top = (e.clientY - r.top) + "px";
-    });
-    art.addEventListener("pointerleave", function () {
-      blob.style.transform = "translate(-50%,-50%) scale(0)";
-    });
-  });
 })();
