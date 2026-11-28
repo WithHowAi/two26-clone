@@ -6,7 +6,7 @@
 <title>Two26 Studio — Branding &amp; Design (Clone)</title>
 <meta name="description" content="Clean-room clone of two26.studio — a boutique branding and design studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -85,7 +85,7 @@
     <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
       <path id="hero-curve" d="M-20,235 Q720,-150 1460,235 L1460,265 L-20,265 Z" fill="#FF5400" stroke="none"/>
       <path id="hero-curve-line" d="M-20,232 Q720,-152 1460,232" fill="none" stroke="none"/>
-      <text class="marquee-text"><textPath id="marquee-path-text" href="#hero-curve-line" startOffset="0%">LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED •&#160;</textPath></text>
+      <text class="marquee-text"><textPath id="marquee-path-text" href="#hero-curve-line" startOffset="0%">LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED • LET'S MAKE IT MAKE SENSE • GOOD LOOKS INCLUDED •&#160;</textPath></text>
     </svg>
   </div>
 </section>
@@ -94,11 +94,11 @@
 <section class="about-teaser">
   <div class="wrap" style="text-align:center">
     <span class="label">A bit about us</span>
-    <p class="scrub-para">We are a deliberately small studio that stays close to every project, so nothing gets lost in handovers. We build brands from scratch, sharpen the ones that already exist, and sweat the details other people scroll past.</p>
-    <div class="about-stickers">
-      <span class="sticker orange" style="transform:rotate(-4deg)">Professional overthinkers</span>
-      <span class="sticker orange" style="transform:rotate(3deg)">Nerding out on design</span>
-      <span class="sticker orange" style="transform:rotate(-2deg)">Allergic to generic</span>
+    <div class="scrub-wrap">
+      <p class="scrub-para">We believe creative work needs focus. That&rsquo;s why we keep our team tight and our involvement high, so every project gets our full attention. We build brands from scratch or make them better.</p>
+      <span class="scrub-sticker ss1">Professional overthinkers</span>
+      <span class="scrub-sticker ss2">Nerding out on design</span>
+      <span class="scrub-sticker ss3">Allergic to generic</span>
     </div>
   </div>
 </section>
@@ -264,12 +264,12 @@
       +'<a class="arrow-circle" href="project.html?p='+p.slug+'" aria-label="View '+p.name+'">↗</a></div></article>';
   }).join('');
   document.getElementById('services-list').innerHTML = D.services.map(function(s){
-    return '<div class="service reveal"><div class="inner"><h3 class="display">'+s.title
+    return '<div class="service reveal"><div class="inner"><h3 class="display">'+s.title.replace(' ','<br>')
       +' <svg class="spot" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">'+icons[s.icon]+'</svg></h3>'
       +'<span class="desc-pill">'+s.desc+'</span></div></div>';
   }).join('');
   document.getElementById('deck').innerHTML = D.testimonials.map(function(t){
-    return '<article class="tcard"><h4>'+t.headline+'</h4><p>'+t.quote+'</p><div class="who"><span class="avatar">'+t.name.charAt(0)+'</span><span><b>'+t.name+'</b><span>'+t.role+'</span></span></div></article>';
+    return '<article class="tcard"><h4>'+t.quote+'</h4><div class="who"><span class="avatar">'+t.name.charAt(0)+'</span><span><b>'+t.name+'</b><span>'+t.role+'</span></span></div></article>';
   }).join('');
   document.getElementById('faq-list').innerHTML = D.faqs.map(function(f,i){
     return '<div class="faq-item'+(i===0?' open':'')+'"><button class="faq-q" aria-expanded="'+(i===0)+'">'+f.q+'<span>'+( '▾' )+'</span></button><div class="faq-a">'+f.a+'<span class="n26">26</span></div></div>';

@@ -108,9 +108,9 @@
     var off = 0;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) {
-      /* Text is 4 identical repeats; cycling 0-25% (one repeat) is seamless. */
+      /* Text is 6 identical repeats; cycling 0-(100/6)% (one repeat) is seamless. */
       (function tick() {
-        off = (off + 0.12) % 25;
+        off = (off + 0.12) % (100 / 6);
         mp.setAttribute("startOffset", off + "%");
         requestAnimationFrame(tick);
       })();

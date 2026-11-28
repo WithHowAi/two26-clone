@@ -20,11 +20,11 @@ window.TWO26 = {
     { title: "Art Direction", desc: "Every part of the brand, moving in the same direction.", icon: "eye" }
   ],
   testimonials: [
-    { headline: "They just got it, fast.", name: "Ruxandra Florescu", role: "COO, Dare Digital", quote: "Working with Two26 felt like adding a senior design team overnight — sharp questions, sharper delivery, zero drama." },
-    { headline: "Our brand finally sounds like us.", name: "Luiza Zamfirescu", role: "Co-Founder, HeyGluco", quote: "They translated a complicated health product into something warm and simple. Our users noticed the difference immediately." },
-    { headline: "Rare mix: taste and deadlines.", name: "Vlad Belcin", role: "Sr. Copywriter, Dare Digital", quote: "As a writer I am picky about design partners. These two argue well, design better, and somehow still deliver early." },
-    { headline: "Small team, heavyweight output.", name: "Ionut Belet", role: "Founder, MVP Agency", quote: "MVP needed to look established from day one. Two26 built an identity that opens doors before we say a word." },
-    { headline: "Every detail felt considered.", name: "Monica Tantu", role: "Co-Founder, Merci", quote: "From packaging to the tiniest label, everything was thought through. It is the brand we imagined, only better organised." }
+    { name: "Ruxandra Florescu", role: "COO, Dare Digital", quote: "Working with Two26 felt like adding a senior design team overnight — sharp questions, sharper delivery, zero drama." },
+    { name: "Luiza Zamfirescu", role: "Co-Founder, HeyGluco", quote: "They translated a complicated health product into something warm and simple. Our users noticed the difference immediately." },
+    { name: "Vlad Belcin", role: "Sr. Copywriter, Dare Digital", quote: "As a writer I am picky about design partners. These two argue well, design better, and somehow still deliver early." },
+    { name: "Ionut Belet", role: "Founder, MVP Agency", quote: "MVP needed to look established from day one. Two26 built an identity that opens doors before we say a word." },
+    { name: "Monica Tantu", role: "Co-Founder, Merci", quote: "From packaging to the tiniest label, everything was thought through. It is the brand we imagined, only better organised." }
   ],
   faqs: [
     { q: "What kinds of projects do you take on?", a: "Branding first: strategy, identity, packaging, web design, illustration and motion. If it needs to look good and make sense, it is probably our kind of project." },

@@ -19,29 +19,72 @@
     gsap.ticker.lagSmoothing(0);
   }
 
-  /* Word-by-word About scrub: peach -> orange -> black */
+  /* About scrub — pinned, continuous LETTER-by-letter sweep:
+     #FFA97F (unfilled) -> #FF4D00 (leading edge, wobbly) -> #3A1C0D -> #111 (settled).
+     The section pins for ~2.6 viewport heights; a short hold at full black
+     runs before the pin releases. Lenis runs on the window scroller, so
+     ScrollTrigger pinning uses the default pinType (fixed) — no scrollerProxy. */
   var para = document.querySelector(".scrub-para");
   if (para) {
+    /* Split into word wrappers (nowrap) containing per-character spans,
+       preserving the single spaces between words. */
     var words = para.textContent.trim().split(/\s+/);
-    para.innerHTML = words.map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" ");
-    var spans = para.querySelectorAll(".w");
+    para.innerHTML = words.map(function (w) {
+      return '<span class="w">' + w.split("").map(function (c) {
+        return '<span class="ch">' + c + "</span>";
+      }).join("") + "</span>";
+    }).join(" ");
+    var chars = Array.prototype.slice.call(para.querySelectorAll(".ch"));
+    var stickers = gsap.utils.toArray(".scrub-sticker");
+    var stickerRots = [-5, 7, -5];
+    var isMobile = window.matchMedia("(max-width: 860px)").matches;
+
     if (reduce) {
-      spans.forEach(function (s) { s.style.color = "#111"; });
+      /* No pin, no sweep — everything settled, stickers shown. */
+      chars.forEach(function (s) { s.style.color = "#111111"; });
+      stickers.forEach(function (st, i) {
+        st.style.opacity = "1";
+        st.style.transform = "rotate(" + stickerRots[i] + "deg)";
+      });
     } else {
+      var STEP = 0.06;
+      var fillDur = (chars.length - 1) * STEP + 0.42; /* last char settles here */
       var tl = gsap.timeline({
-        scrollTrigger: { trigger: para, start: "top 80%", end: "bottom 45%", scrub: .4 }
+        scrollTrigger: {
+          trigger: ".about-teaser",
+          start: "top top",
+          end: "+=260%",
+          scrub: 0.4,
+          pin: true,
+          anticipatePin: 1
+        }
       });
-      spans.forEach(function (s, i) {
-        tl.to(s, { color: "#FF5400", rotate: -2, duration: .4, ease: "none" }, i * .35)
-          .to(s, { color: "#111111", rotate: 0, duration: .4, ease: "none" }, i * .35 + .45);
+      chars.forEach(function (s, i) {
+        var rot = ((i * 37) % 9) - 4;        /* deterministic wobble: -4..+4 deg */
+        var yOff = ((i * 53) % 7) - 3;       /* deterministic wobble: -3..+3 %  */
+        var pos = i * STEP;
+        tl.to(s, { color: "#FF4D00", rotation: rot, yPercent: yOff, duration: .18, ease: "none" }, pos)
+          .to(s, { color: "#3A1C0D", duration: .12, ease: "none" }, pos + .18)
+          .to(s, { color: "#111111", rotation: 0, yPercent: 0, duration: .12, ease: "none" }, pos + .30);
       });
+      if (isMobile) {
+        /* Mobile fallback: stickers are a static row under the text (CSS),
+           so just show them — no timeline pop-ins. */
+        stickers.forEach(function (st, i) {
+          gsap.set(st, { opacity: 1, scale: 1, rotation: stickerRots[i] });
+        });
+      } else {
+        /* Stickers pop in as the fill passes their spot in the text. */
+        [0.32, 0.62, 0.97].forEach(function (frac, i) {
+          if (!stickers[i]) return;
+          tl.fromTo(stickers[i],
+            { scale: 0, opacity: 0, rotation: stickerRots[i] * 3 },
+            { scale: 1, opacity: 1, rotation: stickerRots[i], duration: .4, ease: "back.out(2)" },
+            frac * fillDur);
+        });
+      }
+      tl.to({}, { duration: .5 }); /* hold at full black before release */
     }
-    gsap.utils.toArray(".about-stickers .sticker").forEach(function (st, i) {
-      gsap.from(st, {
-        scale: 0, rotate: -14, ease: "back.out(2)", duration: .5,
-        scrollTrigger: { trigger: para, start: "top " + (62 - i * 6) + "%" }
-      });
-    });
   }
 
   /* Horizontal project strip translating left on scroll */
