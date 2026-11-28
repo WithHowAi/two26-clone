@@ -41,6 +41,11 @@ python3 -m http.server 8000
 - Research: [docs/RESEARCH.md](docs/RESEARCH.md)
 - Plan: [docs/PLAN.md](docs/PLAN.md)
 
+## Live
+
+- **Site:** https://two26-clone.pages.dev/ (Cloudflare Pages, auto-deploys on push to `main`)
+- **Repo:** https://github.com/WithHowAi/two26-clone
+
 ## Status
 
-Local build complete and verified (all pages serve 200, JS syntax-checked). **GitHub push is pending repo creation** — the repo `WithHowAi/two26-clone` still needs to be created and access granted before the first push.
+Build complete and verified (all pages serve 200, JS syntax-checked), pushed to GitHub and deployed on Cloudflare Pages.
